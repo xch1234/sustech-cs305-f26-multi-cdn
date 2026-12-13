@@ -1,0 +1,34 @@
+Linux (none) 6.12.115-0-virt #1-Alpine SMP PREEMPT_DYNAMIC 2026-11-01 10:34:06 x86_64 GNU/Linux
+Python 3.13.5
+PASS download
+PASS serial_lru
+PASS multi_source
+PASS corrupt_recovery
+PASS failure_protection
+{"passed": true, "mode": "PUBLIC_FUNCTIONAL", "samples": [{"name": "download", "passed": true}, {"name": "serial_lru", "passed": true}, {"name": "multi_source", "passed": true}, {"name": "corrupt_recovery", "passed": true}, {"name": "failure_protection", "passed": true}], "native_docker_netem_validated": false, "course_score": null}
+PUBLIC_STATUS=0
+test_attempt_limit (test_delivery.DeliveryTests.test_attempt_limit) ... ok
+test_budget_for_slow_but_continuous_body (test_delivery.DeliveryTests.test_budget_for_slow_but_continuous_body) ... ok
+test_deadline_cancels_stalled_measurement_and_chunk (test_delivery.DeliveryTests.test_deadline_cancels_stalled_measurement_and_chunk) ... ok
+test_empty_replaces_existing (test_delivery.DeliveryTests.test_empty_replaces_existing) ... ok
+test_final_hash_mismatch_preserves_old_file (test_delivery.DeliveryTests.test_final_hash_mismatch_preserves_old_file) ... ok
+test_idle_timeout_only_retries_the_failed_chunk (test_delivery.DeliveryTests.test_idle_timeout_only_retries_the_failed_chunk) ... ok
+test_interactive_task_resets_quarantine (test_delivery.DeliveryTests.test_interactive_task_resets_quarantine) ... ok
+test_late_success_does_not_cancel_retry_after (test_delivery.DeliveryTests.test_late_success_does_not_cancel_retry_after) ... ok
+test_multiple_sources_and_measurement_limits (test_delivery.DeliveryTests.test_multiple_sources_and_measurement_limits) ... ok
+test_node_disconnects_partway_through (test_delivery.DeliveryTests.test_node_disconnects_partway_through) ... ok
+test_origin_failure_not_cached (test_delivery.DeliveryTests.test_origin_failure_not_cached) ... ok
+test_other_cdn_can_continue_during_retry_after (test_delivery.DeliveryTests.test_other_cdn_can_continue_during_retry_after) ... ok
+test_path_and_size_limits (test_delivery.DeliveryTests.test_path_and_size_limits) ... ok
+test_retry_after_and_truncation (test_delivery.DeliveryTests.test_retry_after_and_truncation) ... ok
+test_same_chunk_concurrently (test_delivery.DeliveryTests.test_same_chunk_concurrently) ... ok
+test_startup_rejects_invalid_settings (test_delivery.DeliveryTests.test_startup_rejects_invalid_settings) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 23.863s
+
+OK
+EXTENDED_STATUS=0
+{"seed": 305, "file_size": 8386253, "chunks_per_cdn": [17, 17, 16, 16, 17, 15, 15, 15], "chunk_peak": 20, "measurement_peak": 8, "observed_maxima": {"client": {"threads": 57, "fds": 32, "rss_kib": 28864, "log_bytes": 82221}, "cdn": {"threads": 5, "fds": 11, "rss_kib": 25444, "log_bytes": 16892}}, "verified_sha256": "59094a0a2dae15369ad004bb21ced00a40e315237618ea218d1a3bd1289311f9"}
+LIMITS_STATUS=0
+LINUX_CHECK_FINISHED

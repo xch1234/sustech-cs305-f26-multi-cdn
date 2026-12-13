@@ -1,0 +1,142 @@
+{
+  "date": "2026-12-13",
+  "archive": {
+    "path": "submission.zip",
+    "sha256": "d000128bb9216bd2a0427a669436e9bc74f6b9ba6ad601f30fc54b4190197eac",
+    "size_bytes": 11869,
+    "entries": 10
+  },
+  "scope": "Local verification. No hidden tests, Docker/netem or OJ grading.",
+  "windows": {
+    "python": "3.13.1",
+    "functional": 5,
+    "extended": 16,
+    "stress": {
+      "seed": 305,
+      "file_size": 8386253,
+      "chunks_per_cdn": [17, 19, 13, 14, 15, 19, 14, 17],
+      "chunk_peak": 20,
+      "measurement_peak": 8,
+      "observed_maxima": {
+        "client": {
+          "log_bytes": 82623
+        },
+        "cdn": {
+          "log_bytes": 18986
+        }
+      },
+      "verified_sha256": "59094a0a2dae15369ad004bb21ced00a40e315237618ea218d1a3bd1289311f9"
+    },
+    "switch": [
+      {
+        "initially_fast": "A",
+        "A": [20, 6, 19],
+        "B": [4, 18, 5],
+        "adapted": true
+      },
+      {
+        "initially_fast": "B",
+        "A": [4, 19, 6],
+        "B": [20, 5, 18],
+        "adapted": true
+      },
+      {
+        "initially_fast": "A",
+        "A": [20, 6, 19],
+        "B": [4, 18, 5],
+        "adapted": true
+      },
+      {
+        "initially_fast": "B",
+        "A": [3, 18, 6],
+        "B": [21, 6, 18],
+        "adapted": true
+      },
+      {
+        "initially_fast": "A",
+        "A": [20, 6, 19],
+        "B": [4, 18, 5],
+        "adapted": true
+      },
+      {
+        "initially_fast": "B",
+        "A": [4, 18, 5],
+        "B": [20, 6, 19],
+        "adapted": true
+      },
+      {
+        "initially_fast": "A",
+        "A": [20, 5, 19],
+        "B": [4, 19, 5],
+        "adapted": true
+      },
+      {
+        "initially_fast": "B",
+        "A": [4, 18, 4],
+        "B": [20, 6, 20],
+        "adapted": true
+      },
+      {
+        "initially_fast": "A",
+        "A": [20, 5, 19],
+        "B": [4, 19, 5],
+        "adapted": true
+      },
+      {
+        "initially_fast": "B",
+        "A": [4, 18, 4],
+        "B": [20, 6, 20],
+        "adapted": true
+      }
+    ],
+    "recovery": {
+      "duration_s": 5.209,
+      "attempts": 73,
+      "verified_sha256": "49a4c8b138ea769363d0fed5b3d7d3f549428c554e05dfcd9acaa9eeeb41c46a",
+      "peak": 2,
+      "overlap_ms": 0,
+      "corrupt_path": "/chunk/demo/0",
+      "A": 1,
+      "B": 72,
+      "recovered_on": "B",
+      "attempts_for_bad_chunk": 2
+    },
+    "command": "py -3.13 tests/check_limits.py"
+  },
+  "linux": {
+    "environment": "QEMU, Linux 6.12.115, x86_64, 1 vCPU, instruction-count clock",
+    "python": "3.13.5",
+    "input": "student sources from submission.zip with original framework and tools",
+    "limits": {
+      "file_descriptors": 128,
+      "tmp_mib": 16,
+      "output_mib": 16
+    },
+    "functional": 5,
+    "extended": 16,
+    "stress": {
+      "seed": 305,
+      "file_size": 8386253,
+      "chunks_per_cdn": [17, 17, 16, 16, 17, 15, 15, 15],
+      "chunk_peak": 20,
+      "measurement_peak": 8,
+      "observed_maxima": {
+        "client": {
+          "threads": 57,
+          "fds": 32,
+          "rss_kib": 28864,
+          "log_bytes": 82221
+        },
+        "cdn": {
+          "threads": 5,
+          "fds": 11,
+          "rss_kib": 25444,
+          "log_bytes": 16892
+        }
+      },
+      "verified_sha256": "59094a0a2dae15369ad004bb21ced00a40e315237618ea218d1a3bd1289311f9"
+    },
+    "command": "python3 tests/check_limits.py --lab-root /run --output-root /output",
+    "observations": "Sampled /proc status and fds every 25 ms during client activity. CDN values are maxima across the eight processes."
+  }
+}

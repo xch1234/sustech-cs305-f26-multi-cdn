@@ -1,13 +1,67 @@
-from framework.common import ProjectError
+"""One task owns one temporary file and one immutable, validated manifest."""
+
+import hashlib
+import os
+from pathlib import Path
+import tempfile
+import time
+
+from framework.common import ProjectError, valid_id
+from student.protocol import fetch_manifest
+from student.transfer import Transfer
+
+
+def check_task(client):
+    if client.cancelled.is_set():
+        raise ProjectError("CANCELLED", "download cancelled")
+    if time.monotonic() >= client.deadline:
+        raise ProjectError("DOWNLOAD_DEADLINE", "download deadline exceeded")
+
+
+def target_path(root, value):
+    if not isinstance(value, str) or not value or Path(value).anchor:
+        raise ProjectError("INVALID_OUTPUT_PATH", "expected a relative path")
+    try:
+        path = (root / value).resolve()
+    except (OSError, ValueError, RuntimeError) as exc:
+        raise ProjectError("INVALID_OUTPUT_PATH", "cannot resolve output path") from exc
+    if root not in path.parents or path.is_dir():
+        raise ProjectError("INVALID_OUTPUT_PATH", "expected a file inside output_root")
+    return path
+
+
+def verify_file(client, stream, manifest):
+    if stream.seek(0, os.SEEK_END) != manifest["file_size"]:
+        raise ProjectError("FILE_INTEGRITY_ERROR", "incorrect file size")
+    stream.seek(0)
+    digest = hashlib.sha256()
+    while data := stream.read(256 * 1024):
+        check_task(client)
+        digest.update(data)
+    if digest.hexdigest() != manifest["file_sha256"]:
+        raise ProjectError("FILE_INTEGRITY_ERROR", "whole file hash mismatch")
 
 
 def run_download(client, command):
-    # TODO D1：从 Origin 获取并校验 Manifest；每个 chunk 按 Manifest 校验长度和 hash，
-    #          写到临时文件的正确偏移；全部完成后校验整个文件。
-    # TODO D2：经 CDN 下载 chunk，同时遵守全局和单 CDN 的 in-flight 上限，
-    #          同一个 chunk 同时最多一个请求；每次请求使用新的 attempt_id。
-    # TODO D3：retry、backoff、Retry-After、cooldown、quarantine 和总 deadline。
-    # TODO D4：成功时以 atomic replace 写入目标文件；失败时删除临时文件，保留原有的目标文件。
-    # 应输出 download_started，以及 download_complete 或 download_failed 事件；
-    # 只有 atomic replace 成功后才返回 True。见接口说明第 3、5、6、7 节。
-    raise ProjectError("NOT_IMPLEMENTED", "TODO D1-D4: download and recovery", 501)
+    check_task(client)
+    file_id = valid_id(command.get("file_id"))
+    target = target_path(client.output_root, command.get("output_path"))
+    manifest = fetch_manifest(client.origin_url, file_id, **client.timeouts,
+                              absolute_deadline=client.deadline, stop_event=client.cancelled)
+    if manifest["file_size"] > client.max_size:
+        raise ProjectError("FILE_TOO_LARGE", "file exceeds max_file_size_bytes")
+    check_task(client)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    tmp = tempfile.NamedTemporaryFile(dir=target.parent, prefix=".cs305-", delete=False)
+    try:
+        with tmp:
+            if manifest["chunks"]:
+                Transfer(client, command["request_id"], manifest).run(tmp)
+            check_task(client)
+            verify_file(client, tmp, manifest)
+        check_task(client)
+        os.replace(tmp.name, target)
+    except BaseException:
+        Path(tmp.name).unlink(missing_ok=True)
+        raise
+    return True

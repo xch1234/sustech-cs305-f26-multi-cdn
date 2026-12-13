@@ -1,0 +1,313 @@
+{
+  "environment": "Windows, Python 3.13.1, local course fault proxy",
+  "file": {
+    "chunks": 72,
+    "bytes_per_chunk": 32768
+  },
+  "switch": [
+    {
+      "duration_s": 4.005,
+      "attempts": 72,
+      "verified_sha256": "49a4c8b138ea769363d0fed5b3d7d3f549428c554e05dfcd9acaa9eeeb41c46a",
+      "peak": 2,
+      "overlap_ms": 16.43,
+      "initially_fast": "A",
+      "A": [
+        20,
+        5,
+        19
+      ],
+      "B": [
+        4,
+        19,
+        5
+      ],
+      "adapted": true
+    },
+    {
+      "duration_s": 3.947,
+      "attempts": 72,
+      "verified_sha256": "49a4c8b138ea769363d0fed5b3d7d3f549428c554e05dfcd9acaa9eeeb41c46a",
+      "peak": 2,
+      "overlap_ms": 31.02,
+      "initially_fast": "B",
+      "A": [
+        4,
+        18,
+        7
+      ],
+      "B": [
+        20,
+        6,
+        17
+      ],
+      "adapted": true
+    },
+    {
+      "duration_s": 3.724,
+      "attempts": 72,
+      "verified_sha256": "49a4c8b138ea769363d0fed5b3d7d3f549428c554e05dfcd9acaa9eeeb41c46a",
+      "peak": 2,
+      "overlap_ms": 78.04,
+      "initially_fast": "A",
+      "A": [
+        20,
+        6,
+        19
+      ],
+      "B": [
+        4,
+        18,
+        5
+      ],
+      "adapted": true
+    },
+    {
+      "duration_s": 3.915,
+      "attempts": 72,
+      "verified_sha256": "49a4c8b138ea769363d0fed5b3d7d3f549428c554e05dfcd9acaa9eeeb41c46a",
+      "peak": 2,
+      "overlap_ms": 15.89,
+      "initially_fast": "B",
+      "A": [
+        4,
+        19,
+        5
+      ],
+      "B": [
+        20,
+        5,
+        19
+      ],
+      "adapted": true
+    },
+    {
+      "duration_s": 3.569,
+      "attempts": 72,
+      "verified_sha256": "49a4c8b138ea769363d0fed5b3d7d3f549428c554e05dfcd9acaa9eeeb41c46a",
+      "peak": 2,
+      "overlap_ms": 15.4,
+      "initially_fast": "A",
+      "A": [
+        20,
+        4,
+        19
+      ],
+      "B": [
+        4,
+        20,
+        5
+      ],
+      "adapted": true
+    },
+    {
+      "duration_s": 3.734,
+      "attempts": 72,
+      "verified_sha256": "49a4c8b138ea769363d0fed5b3d7d3f549428c554e05dfcd9acaa9eeeb41c46a",
+      "peak": 2,
+      "overlap_ms": 31.07,
+      "initially_fast": "B",
+      "A": [
+        4,
+        19,
+        5
+      ],
+      "B": [
+        20,
+        5,
+        19
+      ],
+      "adapted": true
+    },
+    {
+      "duration_s": 3.9,
+      "attempts": 72,
+      "verified_sha256": "49a4c8b138ea769363d0fed5b3d7d3f549428c554e05dfcd9acaa9eeeb41c46a",
+      "peak": 2,
+      "overlap_ms": 15.84,
+      "initially_fast": "A",
+      "A": [
+        20,
+        5,
+        19
+      ],
+      "B": [
+        4,
+        19,
+        5
+      ],
+      "adapted": true
+    },
+    {
+      "duration_s": 4.478,
+      "attempts": 72,
+      "verified_sha256": "49a4c8b138ea769363d0fed5b3d7d3f549428c554e05dfcd9acaa9eeeb41c46a",
+      "peak": 2,
+      "overlap_ms": 15.72,
+      "initially_fast": "B",
+      "A": [
+        4,
+        18,
+        6
+      ],
+      "B": [
+        20,
+        6,
+        18
+      ],
+      "adapted": true
+    },
+    {
+      "duration_s": 3.968,
+      "attempts": 72,
+      "verified_sha256": "49a4c8b138ea769363d0fed5b3d7d3f549428c554e05dfcd9acaa9eeeb41c46a",
+      "peak": 2,
+      "overlap_ms": 30.91,
+      "initially_fast": "A",
+      "A": [
+        20,
+        6,
+        19
+      ],
+      "B": [
+        4,
+        18,
+        5
+      ],
+      "adapted": true
+    },
+    {
+      "duration_s": 3.923,
+      "attempts": 72,
+      "verified_sha256": "49a4c8b138ea769363d0fed5b3d7d3f549428c554e05dfcd9acaa9eeeb41c46a",
+      "peak": 2,
+      "overlap_ms": 30.46,
+      "initially_fast": "B",
+      "A": [
+        4,
+        19,
+        5
+      ],
+      "B": [
+        20,
+        5,
+        19
+      ],
+      "adapted": true
+    }
+  ],
+  "load": {
+    "duration_s": 5.968,
+    "attempts": 72,
+    "verified_sha256": "49a4c8b138ea769363d0fed5b3d7d3f549428c554e05dfcd9acaa9eeeb41c46a",
+    "peak": 2,
+    "overlap_ms": 32.03,
+    "loaded": 19,
+    "idle": 53,
+    "background_slots": "3/4",
+    "inflight": 2
+  },
+  "concurrency": {
+    "duration_s": 7.577,
+    "attempts": 72,
+    "verified_sha256": "49a4c8b138ea769363d0fed5b3d7d3f549428c554e05dfcd9acaa9eeeb41c46a",
+    "peak": 2,
+    "overlap_ms": 156.56,
+    "per_cdn_peaks": [
+      1,
+      1
+    ],
+    "A": 36,
+    "B": 36
+  },
+  "recovery": {
+    "duration_s": 5.977,
+    "attempts": 73,
+    "verified_sha256": "49a4c8b138ea769363d0fed5b3d7d3f549428c554e05dfcd9acaa9eeeb41c46a",
+    "peak": 2,
+    "overlap_ms": 0,
+    "corrupt_path": "/chunk/demo/1",
+    "A": 1,
+    "B": 72,
+    "recovered_on": "B",
+    "attempts_for_bad_chunk": 2,
+    "client_events": [
+      {
+        "event": "attempt_failed",
+        "chunk_id": 1,
+        "elapsed_ms": 223.775,
+        "cdn_id": "A",
+        "attempt_number": 1,
+        "code": "CHUNK_INTEGRITY_ERROR"
+      },
+      {
+        "event": "node_state",
+        "chunk_id": null,
+        "elapsed_ms": 223.997,
+        "cdn_id": "A",
+        "attempt_number": null,
+        "code": null
+      },
+      {
+        "event": "chunk_reassign",
+        "chunk_id": 1,
+        "elapsed_ms": 382.187,
+        "cdn_id": "B",
+        "attempt_number": 2,
+        "code": null
+      },
+      {
+        "event": "recovery_summary",
+        "chunk_id": null,
+        "elapsed_ms": 5967.172,
+        "cdn_id": null,
+        "attempt_number": null,
+        "code": null
+      },
+      {
+        "event": "download_complete",
+        "chunk_id": null,
+        "elapsed_ms": 5977.805,
+        "cdn_id": null,
+        "attempt_number": null,
+        "code": null
+      }
+    ]
+  },
+  "load_before_adjustment": {
+    "duration_s": 4.175,
+    "attempts": 72,
+    "verified_sha256": "49a4c8b138ea769363d0fed5b3d7d3f549428c554e05dfcd9acaa9eeeb41c46a",
+    "peak": 2,
+    "overlap_ms": 31.24,
+    "loaded": 34,
+    "idle": 38,
+    "background_slots": "3/4",
+    "inflight": 2
+  },
+  "shared": {
+    "rate_mbps": 4,
+    "latency_ms": 10,
+    "measurements": [
+      {
+        "limit": 1,
+        "peak": 1,
+        "duration_s": 7.298,
+        "file_mbps": 2.586
+      },
+      {
+        "limit": 2,
+        "peak": 2,
+        "duration_s": 5.602,
+        "file_mbps": 3.369
+      },
+      {
+        "limit": 4,
+        "peak": 4,
+        "duration_s": 5.047,
+        "file_mbps": 3.739
+      }
+    ],
+    "verified_sha256": "49a4c8b138ea769363d0fed5b3d7d3f549428c554e05dfcd9acaa9eeeb41c46a"
+  }
+}
